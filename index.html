@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study of Networking Devices & IP Address</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#eaf6ff;
+    --card:#ffffff;
+    --accent:#0ea5e9;
+    --accent-dark:#0369a1;
+    --text:#0f172a;
+  }
+  body {
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    color:white;
+    padding:70px 20px 100px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .float-icon {
+    position:absolute;
+    width:55px;
+    opacity:0.12;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%{ transform:translateY(0);}
+    50%{ transform:translateY(-30px);}
+    100%{ transform:translateY(0);}
+  }
+  .typing {
+    display:inline-block;
+    border-right:3px solid white;
+    white-space:nowrap;
+    overflow:hidden;
+    animation:typing 3s steps(35), blink 0.7s step-end infinite;
+  }
+  @keyframes typing { from{width:0;} to{width:100%;} }
+  @keyframes blink { 50%{border-color:transparent;} }
+  .container {
+    width:92%;
+    max-width:1100px;
+    margin:auto;
+    padding-bottom:50px;
+  }
+  .section {
+    background:var(--card);
+    padding:30px;
+    margin:30px 0;
+    border-radius:18px;
+    box-shadow:0 4px 18px rgba(0,0,0,0.08);
+    opacity:0;
+    transform:translateY(50px);
+    transition:0.8s ease;
+  }
+  .section.visible {
+    opacity:1;
+    transform:translateY(0);
+  }
+  h2 { color:var(--accent-dark); margin-top:0; }
+  .image-space {
+    width:100%;
+    height:auto;
+    border-radius:15px;
+    margin:20px 0;
+    text-align:center;
+  }
+  .image-space img {
+    width:100%;
+    height:auto;
+    object-fit:contain;
+    border-radius:15px;
+  }
+  .section:hover {
+    transform:translateY(-5px);
+    transition:0.4s ease;
+  }
+  footer {
+    text-align:center;
+    padding:20px;
+    background:#0ea5e9;
+    color:white;
+    font-weight:600;
+    border-radius:15px;
+    margin:20px auto;
+    max-width:1100px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="typing">Study of Networking Devices & IP Address</h1>
+  <img src="https://website-assets.studocu.com/img/document_thumbnails/648f20c5214e33d193cb27eedb6ded47/thumb_1200_619.png" class="float-icon" style="top:20px; left:30px;">
+  <img src="https://img.freepik.com/free-vector/data-center-isometric-flowchart_1284-17130.jpg?semt=ais_hybrid&w=740&q=80" class="float-icon" style="top:120px; right:40px; animation-delay:1s;">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXl2e1GvCzVFMFn5Fv5Ci9TE4Z6iD_ZEHLt0YGnd-jtr-xlQPjcayqEighcUkrV7r_dKU&usqp=CAU" class="float-icon" style="bottom:30px; left:50px; animation-delay:2s;">
+</header>
+
+<div class="container">
+
+  <!-- INTRO -->
+  <div class="section">
+    <h2>Introduction</h2>
+    <p>Networking can look a bit scary when you first step into it — all those cables, blinking lights, IP ranges, and devices that seem to be doing something secretly. But honestly, once you start understanding each device one by one, everything starts connecting like puzzle pieces.</p>
+    <p>In this write-up, I’m sharing what I learned during our practical: all the basic networking devices and how IP addressing actually works behind the scenes. I’ll keep it simple and natural — just like how we explain topics during lab sessions.</p>
+  </div>
+
+  <!-- WHY NETWORKING DEVICES MATTER -->
+  <div class="section">
+    <h2>Why Networking Devices Matter</h2>
+    <p>Without networking devices, computers would be like isolated islands. There would be no sharing, no internet, no communication — basically nothing would work.</p>
+    <p>Even something simple like sending a WhatsApp message travels through switches, routers, modems, and sometimes dozens of devices before reaching the destination. These devices silently hold the entire digital world together.</p>
+  </div>
+
+  <!-- DEVICES -->
+  <div class="section">
+    <h2>Networking Devices</h2>
+
+    <div class="image-space">
+      <img src="https://website-assets.studocu.com/img/document_thumbnails/648f20c5214e33d193cb27eedb6ded47/thumb_1200_619.png" alt="Networking Devices Overview">
+    </div>
+
+    <h3>Hub – The Old Classroom Monitor</h3>
+    <p>A hub simply broadcasts data to every device. It doesn't check, filter, or think — it just forwards everything. It’s basic and outdated, but good for understanding the starting point of networking.</p>
+
+    <h3>Switch – The Smart Organizer</h3>
+    <p>Switches forward data only to the correct device using MAC address tables. This reduces traffic, improves speed, and makes networks smarter.</p>
+
+    <h3>Router – The Decision Maker</h3>
+    <p>Routers connect different networks and choose the best path for data packets. Your home router performs routing, NAT, DHCP, and sometimes firewall functions too.</p>
+
+    <div class="image-space">
+      <img src="https://img.freepik.com/free-vector/data-center-isometric-flowchart_1284-17130.jpg?semt=ais_hybrid&w=740&q=80" alt="Router and Switch">
+    </div>
+
+    <h3>Access Point – The WiFi Distributor</h3>
+    <p>Access points let devices connect wirelessly. They convert wired signals into WiFi, allowing phones, laptops, and smart devices to join the network easily.</p>
+
+    <h3>Firewall – The Security Guard</h3>
+    <p>A firewall monitors incoming and outgoing traffic, blocking suspicious connections. It protects networks from attacks and unauthorized access.</p>
+
+    <h3>Gateway – The Translator</h3>
+    <p>A gateway connects two different types of networks and converts data formats. It acts like a translator between different technologies.</p>
+
+  </div>
+
+  <!-- IP ADDRESS -->
+  <div class="section">
+    <h2>Understanding IP Addresses</h2>
+
+    <div class="image-space">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXl2e1GvCzVFMFn5Fv5Ci9TE4Z6iD_ZEHLt0YGnd-jtr-xlQPjcayqEighcUkrV7r_dKU&usqp=CAU" alt="IP Address Diagram">
+    </div>
+
+    <p>An IP address works like a home address for your device. Without it, the internet wouldn’t know where to deliver data. Every search you make, every video you watch, every message you send — all of it depends on IP addressing.</p>
+
+    <h3>IPv4 – The Classic One</h3>
+    <p>IPv4 looks like: <b>192.168.1.1</b>. It has four numbers, each between 0 and 255. Even today, most networks still use IPv4 because it's simple and widely supported.</p>
+
+    <h3>IPv6 – The Future</h3>
+    <p>IPv6 has a much larger address space. Example: <b>fe80::2ac3:40:1</b>. With billions of devices being connected daily, IPv6 ensures we never run out of addresses.</p>
+
+    <h3>Public and Private IP</h3>
+    <p>Private IP is used inside your network (like 192.168.x.x). Public IP is what websites see when you visit them. It’s like having a flat number (private) inside a building that has one main address (public).</p>
+
+    <h3>Static and Dynamic IP</h3>
+    <p>Static IP stays permanent — good for servers and CCTV. Dynamic IP changes each time you reconnect — common for home users.</p>
+
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="section">
+    <h2>Conclusion</h2>
+    <p>Networking devices are the backbone of communication — routers route, switches organize, firewalls protect, and access points connect us wirelessly. When you combine this knowledge with IP addressing, everything starts feeling logical.</p>
+    <p>Once I understood these basics, networking didn’t feel confusing anymore. It became something I could actually picture in my head, which honestly makes it way easier to learn.</p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Made by Yash Sanjay Haldankar 18015
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const reveal = () => {
+    let trigger = window.innerHeight * 0.85;
+    sections.forEach(sec => {
+      const top = sec.getBoundingClientRect().top;
+      if (top < trigger) sec.classList.add('visible');
+    });
+  };
+  window.addEventListener('scroll', reveal);
+  reveal();
+</script>
+
+</body>
+</html>
